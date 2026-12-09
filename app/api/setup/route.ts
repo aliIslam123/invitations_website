@@ -463,7 +463,7 @@ export async function GET() {
     }
 
 
-    // 5. Create invitation for Mohamed & Mai (???? ? ??)
+    // 5. Create/repair invitation for Mohamed & Mai (محمد و مي)
     const weddingDateMohamedMai = new Date('2026-12-10T19:00:00+02:00')
     let invitationMohamedMai = await prisma.weddingInvitation.findUnique({
       where: { slug: 'mohamed-and-mai' },
@@ -475,7 +475,7 @@ export async function GET() {
           userId: admin.id,
           slug: 'mohamed-and-mai',
           status: 'PUBLISHED',
-          title: '???? ???? ???? ? ?? | Mohamed & Mai Wedding',
+          title: 'دعوة زفاف محمد و مي | Mohamed & Mai Wedding',
           language: 'ar',
           direction: 'rtl',
           coverEnabled: true,
@@ -486,35 +486,41 @@ export async function GET() {
           coverMonogram: 'M & M',
           themeId: 'royal-champagne',
           animationPreset: 'cinematic',
-          seoTitle: '???? ???? ???? ? ??',
-          seoDescription: '????? ??????? ????? ??? ???? ???? ? ?? ??? ?????? 10 ?????? 2026 ?? ???? Nile Plaza ????? ????? - ?????.',
+          seoTitle: 'دعوة زفاف محمد و مي',
+          seoDescription: 'نتشرف بدعوتكم لحضور حفل زفاف محمد و مي يوم الخميس 10 ديسمبر 2026 في قاعة Nile Plaza بنادي النيل - الدقي.',
           seoImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
-          whatsappMessage: '?????? ??????? ?????? ????? ??? ???? ???? ? ?? ??\n\n?????? 10 ?????? 2026 - ?????? 7:00 ?????\n???? Nile Plaza - ???? ?????? ?????\n\n?????? ?????? ??????? ?? ???:\n[INVITATION_URL]',
+          whatsappMessage: `يسعدنا ويشرفنا دعوتكم لحضور حفل زفاف محمد و مي 💍
+
+الخميس 10 ديسمبر 2026 - الساعة 7:00 مساءً
+قاعة Nile Plaza - نادي النيل، الدقي
+
+تفاصيل الدعوة والموقع من هنا:
+[INVITATION_URL]`,
           musicEnabled: false,
           rsvpEnabled: true,
           rsvpDeadline: new Date('2026-12-08T23:59:59+02:00'),
           rsvpMaxGuests: 5,
           rsvpAllowPlusOne: true,
-          rsvpConfirmMsg: '?? ????? ??????? ?????? ???????? ????? ???????!',
-          rsvpDeclineMsg: '???? ??? ???????? ?????? ?? ?????? ??? ??????? ????? ??????.',
+          rsvpConfirmMsg: 'تم تأكيد حضوركم، يسعدنا انتظاركم ونشرف بوجودكم!',
+          rsvpDeclineMsg: 'نشكر لكم إشعارنا، ونتمنى أن تجمعنا بكم مناسبات سعيدة قريباً.',
           couple: {
             create: {
-              brideFirstName: '??',
+              brideFirstName: 'مي',
               brideLastName: '',
-              brideFullName: '??',
-              groomFirstName: '????',
+              brideFullName: 'مي',
+              groomFirstName: 'محمد',
               groomLastName: '',
-              groomFullName: '????',
+              groomFullName: 'محمد',
               monogram: 'M & M',
               weddingDate: weddingDateMohamedMai,
-              weddingTime: '07:00 ?????',
+              weddingTime: '07:00 مساءً',
               timezone: 'Africa/Cairo',
               heroLayout: 'cinematic',
               heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80',
-              messageHeading: '??? ???? ??????',
-              messageBody: '????? ????? ??????? ????? ??????? ????????? ???? ????? ????? ????????? ???? ?? ??? ??????.',
-              invitationText: '???? ????? ??? ????',
-              invitationSubtext: '???? ??????? ????????? ??????',
+              messageHeading: 'بكل الحب ندعوكم',
+              messageBody: 'بقلوب مليئة بالفرح، نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر والاحتفال معنا في حفل زفافنا.',
+              invitationText: 'دعوة لحضور حفل زفاف',
+              invitationSubtext: 'نسعد بحضوركم ومشاركتنا فرحتنا',
               dressCodeEnabled: false,
               giftInfoEnabled: false,
               wishesEnabled: true,
@@ -523,32 +529,84 @@ export async function GET() {
           events: {
             create: [
               {
-                title: '??? ??????',
+                title: 'حفل الزفاف',
                 date: weddingDateMohamedMai,
-                startTime: '07:00 ?????',
+                startTime: '07:00 مساءً',
                 endTime: null,
                 timezone: 'Africa/Cairo',
-                venueName: '???? Nile Plaza - ???? ?????',
-                address: '???? ????? ? ?????? ??????',
+                venueName: 'قاعة Nile Plaza - نادي النيل',
+                address: 'نادي النيل – الدقي، الجيزة',
                 mapsUrl: 'https://share.google/iXmbZe7r9FfSO2VBr',
-                description: '????? ??????? ????????? ???? ????? ?????? ????????.',
+                description: 'نتشرف بحضوركم ومشاركتنا ليلة مليئة بالفرح والسعادة.',
                 displayOrder: 1,
                 isVisible: true,
               },
             ],
           },
           sections: {
-            create: [
-              { sectionKey: 'hero', displayOrder: 1, isVisible: true },
-              { sectionKey: 'message', displayOrder: 2, isVisible: true },
-              { sectionKey: 'countdown', displayOrder: 3, isVisible: true },
-              { sectionKey: 'events', displayOrder: 4, isVisible: true },
-              { sectionKey: 'rsvp', displayOrder: 5, isVisible: true },
-            ],
-          },
+        create: [
+          { sectionKey: 'hero', displayOrder: 1, isVisible: true },
+          { sectionKey: 'message', displayOrder: 2, isVisible: true },
+          { sectionKey: 'countdown', displayOrder: 3, isVisible: true },
+          { sectionKey: 'events', displayOrder: 4, isVisible: true },
+          { sectionKey: 'rsvp', displayOrder: 5, isVisible: true },
+        ],
+      },
+        },
+      })
+    } else {
+      // Repair any garbled Arabic that was saved by a previous run.
+      await prisma.weddingInvitation.update({
+        where: { id: invitationMohamedMai.id },
+        data: {
+          status: 'PUBLISHED',
+          title: 'دعوة زفاف محمد و مي | Mohamed & Mai Wedding',
+          language: 'ar',
+          direction: 'rtl',
+          seoTitle: 'دعوة زفاف محمد و مي',
+          seoDescription: 'نتشرف بدعوتكم لحضور حفل زفاف محمد و مي يوم الخميس 10 ديسمبر 2026 في قاعة Nile Plaza بنادي النيل - الدقي.',
+          whatsappMessage: `يسعدنا ويشرفنا دعوتكم لحضور حفل زفاف محمد و مي 💍
+
+الخميس 10 ديسمبر 2026 - الساعة 7:00 مساءً
+قاعة Nile Plaza - نادي النيل، الدقي
+
+تفاصيل الدعوة والموقع من هنا:
+[INVITATION_URL]`,
+          rsvpConfirmMsg: 'تم تأكيد حضوركم، يسعدنا انتظاركم ونشرف بوجودكم!',
+          rsvpDeclineMsg: 'نشكر لكم إشعارنا، ونتمنى أن تجمعنا بكم مناسبات سعيدة قريباً.',
+        },
+      })
+      await prisma.coupleInformation.updateMany({
+        where: { invitationId: invitationMohamedMai.id },
+        data: {
+          brideFirstName: 'مي',
+          brideFullName: 'مي',
+          groomFirstName: 'محمد',
+          groomFullName: 'محمد',
+          weddingDate: weddingDateMohamedMai,
+          weddingTime: '07:00 مساءً',
+          timezone: 'Africa/Cairo',
+          messageHeading: 'بكل الحب ندعوكم',
+          messageBody: 'بقلوب مليئة بالفرح، نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر والاحتفال معنا في حفل زفافنا.',
+          invitationText: 'دعوة لحضور حفل زفاف',
+          invitationSubtext: 'نسعد بحضوركم ومشاركتنا فرحتنا',
+        },
+      })
+      await prisma.weddingEvent.updateMany({
+        where: { invitationId: invitationMohamedMai.id },
+        data: {
+          date: weddingDateMohamedMai,
+          startTime: '07:00 مساءً',
+          timezone: 'Africa/Cairo',
+          venueName: 'قاعة Nile Plaza - نادي النيل',
+          address: 'نادي النيل – الدقي، الجيزة',
+          mapsUrl: 'https://share.google/iXmbZe7r9FfSO2VBr',
+          description: 'نتشرف بحضوركم ومشاركتنا ليلة مليئة بالفرح والسعادة.',
+          isVisible: true,
         },
       })
     }
+
     // Specific overrides for Mohamed & Asmaa per user request:
     // 1. Hide timeline
     // 2. Hide event dress code
@@ -630,10 +688,10 @@ export async function GET() {
     </div>
 
     <div>
-      <a href="/wedding/mohamed-and-mai" class="btn">??? ???? ???? ? ?? ??</a>
-      <a href="/wedding/mohamed-and-asmaa" class="btn btn-secondary">???? ???? ??????</a>
-      <a href="/wedding/ahmed-and-sara" class="btn btn-secondary">???? ???? ?????</a>
-      <a href="/dashboard" class="btn btn-secondary">???? ??????</a>
+      <a href="/wedding/mohamed-and-mai" class="btn">عرض دعوة محمد و مي 💍</a>
+      <a href="/wedding/mohamed-and-asmaa" class="btn btn-secondary">دعوة محمد وأسماء</a>
+      <a href="/wedding/ahmed-and-sara" class="btn btn-secondary">دعوة أحمد وسارة</a>
+      <a href="/dashboard" class="btn btn-secondary">لوحة التحكم</a>
     </div>
   </div>
 </body>

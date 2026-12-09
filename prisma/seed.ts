@@ -508,8 +508,96 @@ async function main() {
     })
   }
 
-  console.log(`✅ Sample invitations seeded successfully!`)
-    console.log(`Sample invitations seeded successfully!`)
+  // 4. Create sample invitation: "mohamed-and-mai" (محمد و مي)
+  const weddingDateMohamedMai = new Date('2026-12-10T19:00:00+02:00')
+  await prisma.weddingInvitation.upsert({
+    where: { slug: 'mohamed-and-mai' },
+    update: {},
+    create: {
+      userId: admin.id,
+      slug: 'mohamed-and-mai',
+      status: 'PUBLISHED',
+      title: 'دعوة زفاف محمد و مي | Mohamed & Mai Wedding',
+      language: 'ar',
+      direction: 'rtl',
+      coverEnabled: true,
+      coverType: 'cinematic',
+      coverImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80',
+      coverOverlayColor: '#1A1410',
+      coverOverlayOpacity: 0.55,
+      coverMonogram: 'M & M',
+      themeId: 'royal-champagne',
+      animationPreset: 'cinematic',
+      seoTitle: 'دعوة زفاف محمد و مي',
+      seoDescription: 'نتشرف بدعوتكم لحضور حفل زفاف محمد و مي يوم الخميس 10 ديسمبر 2026 في قاعة Nile Plaza بنادي النيل - الدقي.',
+      seoImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+      whatsappMessage: `يسعدنا ويشرفنا دعوتكم لحضور حفل زفاف محمد و مي 💍
+
+الخميس 10 ديسمبر 2026 - الساعة 7:00 مساءً
+قاعة Nile Plaza - نادي النيل، الدقي
+
+تفاصيل الدعوة والموقع من هنا:
+[INVITATION_URL]`,
+      musicEnabled: false,
+      rsvpEnabled: true,
+      rsvpDeadline: new Date('2026-12-08T23:59:59+02:00'),
+      rsvpMaxGuests: 5,
+      rsvpAllowPlusOne: true,
+      rsvpConfirmMsg: 'تم تأكيد حضوركم، يسعدنا انتظاركم ونشرف بوجودكم!',
+      rsvpDeclineMsg: 'نشكر لكم إشعارنا، ونتمنى أن تجمعنا بكم مناسبات سعيدة قريباً.',
+      couple: {
+        create: {
+          brideFirstName: 'مي',
+          brideLastName: '',
+          brideFullName: 'مي',
+          groomFirstName: 'محمد',
+          groomLastName: '',
+          groomFullName: 'محمد',
+          monogram: 'M & M',
+          weddingDate: weddingDateMohamedMai,
+          weddingTime: '07:00 مساءً',
+          timezone: 'Africa/Cairo',
+          heroLayout: 'cinematic',
+          heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80',
+          messageHeading: 'بكل الحب ندعوكم',
+          messageBody: 'بقلوب مليئة بالفرح، نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر والاحتفال معنا في حفل زفافنا.',
+          invitationText: 'دعوة لحضور حفل زفاف',
+          invitationSubtext: 'نسعد بحضوركم ومشاركتنا فرحتنا',
+          dressCodeEnabled: false,
+          giftInfoEnabled: false,
+          wishesEnabled: true,
+        },
+      },
+      events: {
+        create: [
+          {
+            title: 'حفل الزفاف',
+            date: weddingDateMohamedMai,
+            startTime: '07:00 مساءً',
+            endTime: null,
+            timezone: 'Africa/Cairo',
+            venueName: 'قاعة Nile Plaza - نادي النيل',
+            address: 'نادي النيل – الدقي، الجيزة',
+            mapsUrl: 'https://share.google/iXmbZe7r9FfSO2VBr',
+            description: 'نتشرف بحضوركم ومشاركتنا ليلة مليئة بالفرح والسعادة.',
+            displayOrder: 1,
+            isVisible: true,
+          },
+        ],
+      },
+      sections: {
+        create: [
+          { sectionKey: 'hero', displayOrder: 1, isVisible: true },
+          { sectionKey: 'message', displayOrder: 2, isVisible: true },
+          { sectionKey: 'countdown', displayOrder: 3, isVisible: true },
+          { sectionKey: 'events', displayOrder: 4, isVisible: true },
+          { sectionKey: 'rsvp', displayOrder: 5, isVisible: true },
+        ],
+      },
+    },
+  })
+
+  console.log(`Sample invitations seeded successfully!`)
   console.log(`   - http://localhost:3000/wedding/ahmed-and-sara`)
   console.log(`   - http://localhost:3000/wedding/noah-and-emma`)
   console.log(`   - http://localhost:3000/wedding/mohamed-and-mai`)
