@@ -509,8 +509,10 @@ async function main() {
   }
 
   console.log(`✅ Sample invitations seeded successfully!`)
+    console.log(`Sample invitations seeded successfully!`)
   console.log(`   - http://localhost:3000/wedding/ahmed-and-sara`)
   console.log(`   - http://localhost:3000/wedding/noah-and-emma`)
+  console.log(`   - http://localhost:3000/wedding/mohamed-and-mai`)
 }
 
 main()
