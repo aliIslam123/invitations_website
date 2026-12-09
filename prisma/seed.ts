@@ -512,7 +512,13 @@ async function main() {
   const weddingDateMohamedMai = new Date('2026-12-10T19:00:00+02:00')
   await prisma.weddingInvitation.upsert({
     where: { slug: 'mohamed-and-mai' },
-    update: {},
+    update: {
+      musicEnabled: true,
+      musicUrl: '/uploads/1792796302254-7352cbada1bc50e1-fget_io_1791920776383_mp3.mp3',
+      musicTitle: 'أغنية محمد و مي',
+      musicAutoplay: false,
+      musicPosition: 'bottom-right',
+    },
     create: {
       userId: admin.id,
       slug: 'mohamed-and-mai',
@@ -538,7 +544,11 @@ async function main() {
 
 تفاصيل الدعوة والموقع من هنا:
 [INVITATION_URL]`,
-      musicEnabled: false,
+      musicEnabled: true,
+      musicUrl: '/uploads/1792796302254-7352cbada1bc50e1-fget_io_1791920776383_mp3.mp3',
+      musicTitle: 'أغنية محمد و مي',
+      musicAutoplay: false,
+      musicPosition: 'bottom-right',
       rsvpEnabled: true,
       rsvpDeadline: new Date('2026-12-08T23:59:59+02:00'),
       rsvpMaxGuests: 5,

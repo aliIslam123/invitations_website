@@ -496,7 +496,11 @@ export async function GET() {
 
 تفاصيل الدعوة والموقع من هنا:
 [INVITATION_URL]`,
-          musicEnabled: false,
+          musicEnabled: true,
+          musicUrl: '/uploads/1792796302254-7352cbada1bc50e1-fget_io_1791920776383_mp3.mp3',
+          musicTitle: 'أغنية محمد و مي',
+          musicAutoplay: false,
+          musicPosition: 'bottom-right',
           rsvpEnabled: true,
           rsvpDeadline: new Date('2026-12-08T23:59:59+02:00'),
           rsvpMaxGuests: 5,
@@ -560,6 +564,11 @@ export async function GET() {
         where: { id: invitationMohamedMai.id },
         data: {
           status: 'PUBLISHED',
+          musicEnabled: true,
+          musicUrl: '/uploads/1792796302254-7352cbada1bc50e1-fget_io_1791920776383_mp3.mp3',
+          musicTitle: 'أغنية محمد و مي',
+          musicAutoplay: false,
+          musicPosition: 'bottom-right',
           title: 'دعوة زفاف محمد و مي | Mohamed & Mai Wedding',
           language: 'ar',
           direction: 'rtl',
