@@ -595,6 +595,7 @@ export async function GET() {
       await prisma.weddingEvent.updateMany({
         where: { invitationId: invitationMohamedMai.id },
         data: {
+          title: 'حفل الزفاف',
           date: weddingDateMohamedMai,
           startTime: '07:00 مساءً',
           timezone: 'Africa/Cairo',
